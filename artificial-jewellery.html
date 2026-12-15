@@ -259,11 +259,11 @@ html.js-motion .reveal.in{opacity:1;transform:translateY(0)}
 
 /* banner video: sits behind the hero text, no layout change */
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(36,20,14,.86),rgba(117,68,44,.60),rgba(36,20,14,.86))}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:blur(2px);transform:scale(1.05)}
+.hero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(36,20,14,.92),rgba(90,52,34,.74),rgba(36,20,14,.92))}
 @media (prefers-reduced-motion: reduce){
  .hero-video{display:none}
- .hero{background-image:linear-gradient(120deg,rgba(36,20,14,.86),rgba(117,68,44,.60),rgba(36,20,14,.86)),url(hero-jewellery-poster.jpg);background-size:cover;background-position:center}
+ .hero{background-image:linear-gradient(120deg,rgba(36,20,14,.92),rgba(90,52,34,.74),rgba(36,20,14,.92)),url(hero-jewellery-poster.jpg);background-size:cover;background-position:center}
 }
 </style>
 
