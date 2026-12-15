@@ -5,8 +5,6 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<base href="https://jansevapoint.shop/">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -333,9 +331,9 @@ nav a.active{background:linear-gradient(135deg,rgba(59,158,240,.4),rgba(110,193,
 <div class="jsp-back-bar"><a class="jsp-back" href="/">&#8592; Back to Home</a></div>
 <section class="hero">
 
- <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="https://constructionrns48-gif.github.io/jsp-preview/hero-jewellery-poster.jpg" aria-hidden="true" tabindex="-1">
+ <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-jewellery-poster.jpg" aria-hidden="true" tabindex="-1">
 
-  <source src="https://constructionrns48-gif.github.io/jsp-preview/hero-jewellery.mp4" type="video/mp4">
+  <source src="hero-jewellery.mp4" type="video/mp4">
 
  </video>
 
@@ -467,7 +465,7 @@ nav a.active{background:linear-gradient(135deg,rgba(59,158,240,.4),rgba(110,193,
 
 </section>
 
-<footer>
+<section class="panel jsp-related-pages"><h2>Related pages</h2><ul><li><a href="/find-service.html">Find Service</a></li><li><a href="/services.html">Services</a></li><li><a href="/tours.html">Tours</a></li></ul></section><footer>
 
  <strong>JAN SEVA POINT</strong><br>
 
@@ -833,6 +831,31 @@ renderProducts();
  watch();
  if('MutationObserver' in window){ new MutationObserver(watch).observe(document.body,{childList:true,subtree:true}); }
  window.addEventListener('load',watch);
+})();
+</script>
+<style id="snow-style">
+#snow-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+#snow-layer .flake{position:absolute;top:-6vh;border-radius:50%;background:#fff;will-change:transform;animation-name:snowfall;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes snowfall{from{transform:translate3d(0,-6vh,0)}to{transform:translate3d(var(--dx,0px),106vh,0)}}
+@media (prefers-reduced-motion:reduce){#snow-layer{display:none}}
+</style>
+<script id="snow-script">
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var layer=document.createElement('div');layer.id='snow-layer';layer.setAttribute('aria-hidden','true');
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<36;i++){
+    var f=document.createElement('span');f.className='flake';
+    var size=(1.6+Math.random()*2.2).toFixed(1)+'px';
+    f.style.width=size;f.style.height=size;
+    f.style.left=(Math.random()*100).toFixed(2)+'%';
+    f.style.opacity=(0.25+Math.random()*0.35).toFixed(2);
+    f.style.setProperty('--dx',(Math.random()*70-35).toFixed(0)+'px');
+    f.style.animationDuration=(9+Math.random()*9).toFixed(1)+'s';
+    f.style.animationDelay=(-Math.random()*18).toFixed(1)+'s';
+    frag.appendChild(f);
+  }
+  layer.appendChild(frag);document.body.appendChild(layer);
 })();
 </script>
 </body>
