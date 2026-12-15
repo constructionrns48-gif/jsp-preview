@@ -256,6 +256,15 @@ html.js-motion .reveal.in{opacity:1;transform:translateY(0)}
  .product img,.category img{transition:none}
  .product:hover img,.category:hover img{transform:none}
 }
+
+/* banner video: sits behind the hero text, no layout change */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(36,20,14,.86),rgba(117,68,44,.60),rgba(36,20,14,.86))}
+@media (prefers-reduced-motion: reduce){
+ .hero-video{display:none}
+ .hero{background-image:linear-gradient(120deg,rgba(36,20,14,.86),rgba(117,68,44,.60),rgba(36,20,14,.86)),url(hero-jewellery-poster.jpg);background-size:cover;background-position:center}
+}
 </style>
 
 <style>
@@ -323,6 +332,11 @@ nav a.active{background:linear-gradient(135deg,rgba(59,158,240,.4),rgba(110,193,
 
 <div class="jsp-back-bar"><a class="jsp-back" href="/">&#8592; Back to Home</a></div>
 <section class="hero">
+ <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://constructionrns48-gif.github.io/jsp-preview/hero-jewellery-poster.jpg" aria-hidden="true" tabindex="-1">
+  <source src="https://constructionrns48-gif.github.io/jsp-preview/hero-jewellery.mp4" type="video/mp4">
+ </video>
+ <div class="hero-scrim" aria-hidden="true"></div>
+
 
  <div>
 
