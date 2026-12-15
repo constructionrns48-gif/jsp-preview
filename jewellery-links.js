@@ -98,7 +98,7 @@
 
   function onHome() {
     var p = location.pathname;
-    return p === '/' || p === '/index.html' || p === '';
+    return p === '/' || p === '/index.html' || p === '' || /\/index\.html$/.test(p);
   }
 
   function when(selector, cb) {
