@@ -121,15 +121,21 @@
     }
     when('.jsp-footer', function (footer) {
       addFooterLink();
-      if (!onHome()) return;
-      var strip = document.querySelector('.jsp-jw-strip');
-      if (!strip) {
-        strip = buildStrip();
-        footer.parentNode.insertBefore(strip, footer);
-        window.addEventListener('resize', function () { fitStrip(strip); });
-      }
-      fitStrip(strip);
     });
+    if (onHome()) {
+      when('.hero-art a.home-driving-card', function (card) {
+        if (document.querySelector('.jsp-jw-card')) return;
+        var a = document.createElement('a');
+        a.className = 'home-driving-card jsp-jw-card';
+        a.href = PAGE;
+        a.setAttribute('aria-label', 'Artificial jewellery collection');
+        a.innerHTML = '<span class="hd-kicker">Our shop</span>'
+          + '<h2>Artificial jewellery</h2>'
+          + '<p>Rings, jhumka, mangalsutra, necklace sets, bangles and bridal sets. Order on WhatsApp.</p>'
+          + '<span class="hd-link">See the collection &nearr;</span>';
+        card.insertAdjacentElement('afterend', a);
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
