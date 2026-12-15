@@ -300,7 +300,7 @@ header *,header *::before,header *::after{animation:none!important;transition:no
 <style id="dock-mobile-fix">
 @media (max-width:700px){
   .action-dock{right:6px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;gap:6px;padding:5px;border-radius:14px;box-shadow:0 4px 12px rgba(11,31,77,.16)}
-  .action-dock a,.action-dock button{width:44px;min-width:44px;min-height:44px;border-radius:9px;font-size:0;gap:0;box-shadow:0 2px 6px rgba(11,31,77,.14)}
+  .action-dock a,.action-dock button{width:44px!important;min-width:44px!important;min-height:44px!important;border-radius:9px;font-size:0!important;line-height:0;gap:0;overflow:hidden;box-shadow:0 2px 6px rgba(11,31,77,.14)}
   .action-dock svg{width:20px;height:20px}
   main{padding-right:58px}
   .jsp-footer{padding-right:58px}
