@@ -5,7 +5,7 @@
 (function () {
   var PAGE = '/artificial-jewellery.html';
   var FIND = '/find-service.html';
-  var IMG = '/assets/jewellery/gold-necklace-set.jpg';
+  var IMG = 'assets/jewellery/gold-necklace-set.jpg';
 
   function addStyle() {
     if (document.getElementById('jsp-jw-style')) return;
