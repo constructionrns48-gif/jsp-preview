@@ -28,6 +28,10 @@
       + '.jsp-all-link{margin:10px 0 0!important;font-size:14px!important}'
       + '.jsp-all-link a{display:inline-flex;align-items:center;min-height:44px;color:#bfef74;font-weight:700;text-decoration:none}'
       + '.jsp-all-link a:hover,.jsp-all-link a:focus-visible{text-decoration:underline}'
+      + '.jsp-jw-in-hero{margin:10px 0 0!important;padding:0!important}'
+      + '.jsp-jw-in-hero .jsp-jw-inner{flex-wrap:wrap;gap:14px}'
+      + '.jsp-jw-in-hero .jsp-jw-copy{flex:1 1 55%}'
+      + '.jsp-jw-in-hero .jsp-jw-btn{flex:1 1 100%;width:100%}'
       + '@media(max-width:700px){'
       + '.jsp-jw-inner{flex-wrap:wrap;gap:12px;padding:12px 14px}'
       + '.jsp-jw-inner img{width:72px;height:72px}'
@@ -115,18 +119,12 @@
     if (!hero) return;
     var card = hero.querySelector('a.home-driving-card[href*="driving-school"]');
     if (!card) return;
-    var existing = document.querySelector('.jsp-jw-card');
+    var existing = document.querySelector('.jsp-jw-strip');
     if (existing && existing.previousElementSibling === card) return;
     if (existing) existing.parentNode.removeChild(existing);
-    var a = document.createElement('a');
-    a.className = 'home-driving-card jsp-jw-card';
-    a.href = PAGE;
-    a.setAttribute('aria-label', 'Artificial jewellery collection');
-    a.innerHTML = '<span class="hd-kicker">Our shop</span>'
-      + '<h2>Artificial jewellery</h2>'
-      + '<p>Rings, jhumka, mangalsutra, necklace sets, bangles and bridal sets. Order on WhatsApp.</p>'
-      + '<span class="hd-link">See the collection &nearr;</span>';
-    card.insertAdjacentElement('afterend', a);
+    var strip = buildStrip();
+    strip.classList.add('jsp-jw-in-hero');
+    card.insertAdjacentElement('afterend', strip);
   }
 
   function start() {
