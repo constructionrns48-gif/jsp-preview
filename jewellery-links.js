@@ -118,17 +118,14 @@
   }
 
   function placeJewelleryCard() {
-    var hero = document.querySelector('.hero-art');
-    if (!hero) return;
-    var travel = hero.querySelector('.hero-travel');
-    var anchor = travel || hero.querySelector('a.home-driving-card[href*="driving-school"]');
-    if (!anchor) return;
+    var travel = document.querySelector('.hero-travel') || document.querySelector('.hero-art');
+    if (!travel) return;
     var existing = document.querySelector('.jsp-jw-strip');
-    if (existing && existing.previousElementSibling === anchor) return;
+    if (existing && existing.previousElementSibling === travel) return;
     if (existing) existing.parentNode.removeChild(existing);
     var strip = buildStrip();
     strip.classList.add('jsp-jw-in-hero');
-    anchor.insertAdjacentElement('afterend', strip);
+    travel.insertAdjacentElement('afterend', strip);
   }
 
   function start() {
