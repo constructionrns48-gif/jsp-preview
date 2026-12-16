@@ -11,8 +11,8 @@
     if (document.getElementById('jsp-jw-style')) return;
     var css = ''
       + '.jsp-jw-strip{box-sizing:border-box;max-width:none}'
-      + '.jsp-jw-inner{display:flex;align-items:center;gap:18px;background:#fff3c4;'
-      + 'border:1px solid #eedda3;border-radius:var(--radius,14px);'
+      + '.jsp-jw-inner{display:flex;align-items:center;gap:18px;background:#f8cb46;'
+      + 'border:1px solid #e5ba33;border-radius:var(--radius,14px);'
       + 'box-shadow:var(--shadow,0 4px 20px rgba(11,31,77,.08));padding:14px 18px}'
       + '.jsp-jw-inner img{width:96px;height:96px;object-fit:cover;border-radius:10px;flex:0 0 auto;display:block}'
       + '.jsp-jw-copy{flex:1 1 auto;min-width:0}'
