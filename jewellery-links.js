@@ -120,14 +120,15 @@
   function placeJewelleryCard() {
     var hero = document.querySelector('.hero-art');
     if (!hero) return;
-    var card = hero.querySelector('a.home-driving-card[href*="driving-school"]');
-    if (!card) return;
+    var travel = hero.querySelector('.hero-travel');
+    var anchor = travel || hero.querySelector('a.home-driving-card[href*="driving-school"]');
+    if (!anchor) return;
     var existing = document.querySelector('.jsp-jw-strip');
-    if (existing && existing.previousElementSibling === card) return;
+    if (existing && existing.previousElementSibling === anchor) return;
     if (existing) existing.parentNode.removeChild(existing);
     var strip = buildStrip();
     strip.classList.add('jsp-jw-in-hero');
-    card.insertAdjacentElement('afterend', strip);
+    anchor.insertAdjacentElement('afterend', strip);
   }
 
   function start() {
