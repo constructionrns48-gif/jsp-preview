@@ -305,7 +305,7 @@ header *,header *::before,header *::after{animation:none!important;transition:no
 <script src="legacy-cleanup.js?speed=20261113-1"></script><script defer="" src="jsp-approved-nov15.js?v=20261115-1"></script>
 <script src="home-hero-video-nov17.js?v=20261209-3" defer></script>
 <script src="ask-fab.js?speed=20261209-6" defer></script>
-<script src="jewellery-links.js?v=20261216-1" defer></script>
+<script src="jewellery-links.js?v=20261216-2" defer></script>
 <script id="jsp-csc-ctx">(function(){var h='<p class="jsp-csc-ctx" style="margin:18px 0;font-size:15px;line-height:1.6">Run a CSC centre, Jan Seva Kendra or cyber cafe? See <a href="/csc-jan-seva-kendra-website-design.html">website design for centre owners</a>.</p>';function ins(){var c=document.querySelector('main');if(!c)return false;if(c.querySelector(".jsp-csc-ctx"))return true;c.insertAdjacentHTML("beforeend",h);return true}function t(n){if(ins()||n>25)return;setTimeout(function(){t(n+1)},150)}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){t(0)})}else{t(0)}})();</script><style id="dock-fit">
 .action-dock > a, .action-dock > button{white-space:nowrap!important}
 @media (min-width:701px){
@@ -329,14 +329,23 @@ header *,header *::before,header *::after{animation:none!important;transition:no
   var c=document.getElementById('jsp-snow');
   if(!c||!c.getContext)return;
   var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
-  var ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),w=0,h=0,flakes=[],raf=0,last=0;
+  var ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),w=0,h=0,flakes=[],raf=0,last=0,sprite=null;
+  function makeSprite(){
+    sprite=document.createElement('canvas');sprite.width=sprite.height=32;
+    var sx=sprite.getContext('2d'),g=sx.createRadialGradient(16,16,0,16,16,16);
+    g.addColorStop(0,'rgba(255,255,255,1)');
+    g.addColorStop(0.45,'rgba(255,255,255,0.92)');
+    g.addColorStop(0.78,'rgba(190,196,224,0.55)');
+    g.addColorStop(1,'rgba(190,196,224,0)');
+    sx.fillStyle=g;sx.fillRect(0,0,32,32);
+  }
   function size(){
     w=c.clientWidth||window.innerWidth;h=c.clientHeight||window.innerHeight;
     c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.max(16,Math.min(56,Math.round(w*h/13000)));
+    var n=Math.max(24,Math.min(80,Math.round(w*h/6500)));
     flakes=[];
-    for(var i=0;i<n;i++){flakes.push({x:Math.random()*w,y:Math.random()*h,r:0.7+Math.random()*1.5,v:10+Math.random()*22,p:Math.random()*Math.PI*2,a:0.35+Math.random()*0.35})}
+    for(var i=0;i<n;i++){flakes.push({x:Math.random()*w,y:Math.random()*h,s:3+Math.random()*6,v:14+Math.random()*20,p:Math.random()*Math.PI*2,a:0.55+Math.random()*0.35})}
   }
   function draw(t){
     if(!last)last=t;
@@ -344,19 +353,18 @@ header *,header *::before,header *::after{animation:none!important;transition:no
     ctx.clearRect(0,0,w,h);
     for(var i=0;i<flakes.length;i++){
       var f=flakes[i];
-      f.y+=f.v*dt;f.p+=dt*1.2;f.x+=Math.sin(f.p)*10*dt;
-      if(f.y>h+4){f.y=-4;f.x=Math.random()*w}
-      if(f.x<-4){f.x=w+4}else if(f.x>w+4){f.x=-4}
-      ctx.globalAlpha=f.a;ctx.fillStyle='#ffffff';
-      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.2832);ctx.fill();
-      if(f.r>1.5){ctx.globalAlpha=f.a*0.5;ctx.strokeStyle='#9aa0c0';ctx.lineWidth=0.5;ctx.stroke()}
+      f.y+=f.v*dt;f.p+=dt*1.1;f.x+=Math.sin(f.p)*9*dt;
+      if(f.y>h+8){f.y=-8;f.x=Math.random()*w}
+      if(f.x<-8){f.x=w+8}else if(f.x>w+8){f.x=-8}
+      ctx.globalAlpha=f.a;
+      ctx.drawImage(sprite,f.x-f.s/2,f.y-f.s/2,f.s,f.s);
     }
     ctx.globalAlpha=1;
     raf=requestAnimationFrame(draw);
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,w,h)}
   function start(){if(mq&&mq.matches)return;stop();last=0;raf=requestAnimationFrame(draw)}
-  size();
+  makeSprite();size();
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,200)});
   document.addEventListener('visibilitychange',function(){if(document.hidden){stop()}else{start()}});
   if(mq&&mq.addEventListener){mq.addEventListener('change',function(){if(mq.matches){stop()}else{start()}})}
