@@ -13,7 +13,7 @@
       + '.jsp-jw-strip{box-sizing:border-box;max-width:none}'
       + '.jsp-jw-inner{display:flex;align-items:center;gap:18px;background:#f8cb46;'
       + 'border:1px solid #e5ba33;border-radius:var(--radius,14px);'
-      + 'box-shadow:0 0 0 2px rgba(214,166,52,.55),0 0 26px rgba(248,203,70,.32),0 18px 36px rgba(11,31,77,.3);padding:14px 18px}'
+      + 'box-shadow:0 0 0 3px rgba(232,190,74,.62),0 0 34px rgba(255,206,84,.42),0 20px 42px rgba(11,31,77,.34);padding:14px 18px}'
       + '.jsp-jw-inner img{width:96px;height:96px;object-fit:cover;border-radius:10px;flex:0 0 auto;display:block}'
       + '.jsp-jw-copy{flex:1 1 auto;min-width:0}'
       + '.jsp-jw-kicker{margin:0;font-size:.74rem;font-weight:900;letter-spacing:.1em;'
